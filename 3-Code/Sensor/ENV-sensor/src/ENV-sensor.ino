@@ -26,8 +26,11 @@ These sensors measure the following variables:
 
 #define BUTTON_PIN 18
 #define LED_PIN 2
+#define OLED_ADDR 0x3C
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 32 // SSD1306 128x32 OLED (2-Electronics/Build_instructions.txt)
  
-Display display;
+Display display(SCREEN_WIDTH, SCREEN_HEIGHT, OLED_ADDR);//Display has no default constructor
 Sensors sensors(&display, 7, 0, 0, 0, 0);//class that manages all sensors
 ConfigWifi SPIFFSWifi;//class that manages internal storage and wifi connection from internal storage
 ConfigServer server(&sensors, &SPIFFSWifi, 80);//class that manages the configuration server
@@ -153,7 +156,8 @@ void setup() {
   delay(1500);
 
   Serial.println("Trying to connect to a known wifi");
-  if(SPIFFSWifi.StationConnect()){//trying to connect to a known network
+  if(SPIFFSWifi.initWifiFromSPIFFS() == 0){//trying to connect to a known network (0 = connected)
+    SPIFFSWifi.WifiMode = 1;//ConfigWifi never sets station mode itself
     Serial.println("Connection to a known network succeeded");
     for(int i = 0; i < 5; i++){
       digitalWrite(2, HIGH);
@@ -167,7 +171,7 @@ void setup() {
     Serial.println("No network saved or connection failed.");
     Serial.println("Starting in AP mode");
     Serial.println("Creating access point");
-    dispOK = SPIFFSWifi.APConnect(); 
+    dispOK = SPIFFSWifi.configureAP(); 
     
     displayInfos(sensors.index);//display the right info according to the index
   }  
@@ -186,7 +190,7 @@ void loop() {
     if(WiFi.status() != WL_CONNECTED){//connection lost
       Serial.println("Wifi connection lost");
       SPIFFSWifi.WifiMode = 0;//no connection
-      dispOK = SPIFFSWifi.APConnect();
+      dispOK = SPIFFSWifi.configureAP();
       displayInfos(sensors.index);
     }
   }
