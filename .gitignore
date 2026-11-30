@@ -5,3 +5,4 @@ node_modules
 config.json
 # Local secrets: copy the matching *.example file and fill it in
 .env
+3-Code/Sensor/ENV-sensor/data/Networks/*.txt
