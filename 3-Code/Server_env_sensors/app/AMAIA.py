@@ -1,3 +1,5 @@
+import os
+import sys
 import time
 import requests
 import json
@@ -7,10 +9,20 @@ import paho.mqtt.client as mqtt
 HTTP_SERVER = "http://127.0.0.1:5000"
 
 # MQTT Broker Configuration
-MQTT_BROKER = "192.168.0.10"  # Replace with the IP address of your MQTT broker
-MQTT_PORT = 1883               # Default MQTT port (1883 for insecure)
-MQTT_USERNAME = "spaceship"  # Replace with your MQTT username
-MQTT_PASSWORD = "Space$h!p"  # Replace with your MQTT password
+# Credentials and broker address come from the environment (see ../.env.example).
+# Never hard-code them here: this repository is public.
+def _require_env(name):
+    value = os.environ.get(name)
+    if not value:
+        sys.exit(f"Missing environment variable {name}. Copy 3-Code/Server_env_sensors/.env.example "
+                 f"to .env, fill it in, and export it (e.g. `set -a; . ./.env; set +a`).")
+    return value
+
+MQTT_BROKER = _require_env("MQTT_BROKER")        # IP address or hostname of your MQTT broker
+MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))  # Default MQTT port (1883 for insecure)
+MQTT_USERNAME = _require_env("MQTT_USERNAME")
+MQTT_PASSWORD = _require_env("MQTT_PASSWORD")
+
 DISCOVERY_PREFIX = "homeassistant"  # Prefix used by Home Assistant for discovery
 
 # Device configuration
