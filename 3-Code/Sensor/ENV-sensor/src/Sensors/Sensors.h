@@ -88,7 +88,7 @@ class Sensors {
     bool getSCDValues(float &co2);
     void getBMEValues(float &t, float &p, float &h, float &a, float seaLevel = SEALEVELPRESSURE_HPA);
     void getSGPValues(float t, float h, float &sraw, float &voc_index);
-    void displayMeasurement(String measurement, float value, String unit, int space = 3);
+    void displayMeasurement(String measurement, float value, String unit, int space = 3, int y = 0);  // Draws a label row at y and a value row at y + 17; does not clear the screen
     
 };
 

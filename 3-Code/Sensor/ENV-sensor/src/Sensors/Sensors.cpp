@@ -213,29 +213,34 @@ void Sensors::getSGPValues(float t, float h, float &sraw, float &voc_index) {
   voc_index = sgp.measureVocIndex(t, h);
 }
 
-void Sensors::afficheGrandeur(String grandeur, float valeur, String unite, int space) {
-    display->clearDisplay();
+// y is the top row of this measurement's block: label at row y, value and unit at row y + 17.
+// y = 0 reproduces the original single-measurement layout. The caller clears and the
+// screen is pushed here, so two calls can share one screen.
+// UNVERIFIED: not compiled or run on hardware. On the 128x32 OLED (2-Electronics/Build_instructions.txt)
+// a second block at y = 16 overlaps the first one's value row; see the PR notes.
+void Sensors::displayMeasurement(String measurement, float value, String unit, int space, int y) {
     display->setTextSize(2);
     display->setTextColor(SSD1306_WHITE);
 
-    // Display size with truncation if necessary
-    display->drawTruncatedText(grandeur, 128, 0, 0);
+    // Display label with truncation if necessary
+    display->drawTruncatedText(measurement, 128, 0, y);
 
     // Calculating position for value
     int x = 0;
-    display->setCursor(x, 17);
-    display->print(valeur, 2);
+    int valueRow = y + 17;
+    display->setCursor(x, valueRow);
+    display->print(value, 2);
 
     // Get the dimensions of the displayed value
     int16_t x1, y1;
     uint16_t textWidth, textHeight;
-    display->getTextBounds(String(valeur).c_str(), x, 17, &x1, &y1, &textWidth, &textHeight);
+    display->getTextBounds(String(value).c_str(), x, valueRow, &x1, &y1, &textWidth, &textHeight);
 
     // Unit position with spacing
     x += textWidth + space;
 
     // Display unit with truncation if necessary
-    display->drawTruncatedText(unite, 128, x, 17);
+    display->drawTruncatedText(unit, 128, x, valueRow);
 
     // Show screen
     display->display();

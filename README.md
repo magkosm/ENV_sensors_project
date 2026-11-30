@@ -32,11 +32,11 @@ The code for the sensor is quite versatile as it's written with well-separated c
 The code for the collecting server is a bit messier, especially the part in charge of the graphs. This is due to the nature of the initial application not enabling the system to access online libraries.  
 
 For further information on the use of the sensors, please check the user manual (French only for now, sorry!):  
-[Manual](Manual/User_manual.pdf)  
+[Manual](4-Manual/User_manual.pdf)  
 
-Check out the CAD files in the [CAD folder](Mechanical_design/CAD/). Please note that the design was made with Fusion 360, and the `.step` file may present unwanted defects.  
+Check out the CAD files in the [mechanical folder](1-Mechanical/), which has a `CAD/` subfolder for each case version. Please note that the design was made with Fusion 360, and the `.step` file may present unwanted defects.  
 
-The build information is briefly described in the [Build instructions](Electronics/Build_instructions.txt). The document is quite short but provides guidelines on how the assembly was designed. 
+The build information is briefly described in the [Build instructions](2-Electronics/Build_instructions.txt). The document is quite short but provides guidelines on how the assembly was designed. 
 
 **Possible Future Implementations**:
 - Add a Bluetooth scan to count nearby devices.
